@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(180deg,#1a1a2e,#16213e);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+section {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+button {
+  padding:12px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s;
+}
+
+#enter{background:#ff4d6d;color:white;box-shadow:0 0 20px #ff4d6d;}
+#yes{background:#ff4d6d;color:white;display:none;}
+#no{background:#888;color:white;display:none;position:relative;}
+
+.heart-container{
+  width:250px;
+  height:25px;
+  border:2px solid #ff4d6d;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px;
+}
+.heart-fill{
+  height:100%;
+  width:0%;
+  background:#ff4d6d;
+  transition:0.2s;
+}
+
+.fade{animation:fadeIn 2s ease forwards;opacity:0;}
+@keyframes fadeIn{to{opacity:1;}}
+
+.petal, .blossom, .heart-float{
+  position:fixed;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(100vh);opacity:0;}}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);}}
+
+.scroll-msg{
+  font-size:18px;
+  line-height:1.6;
+  max-width:700px;
+  margin:20px auto;
+  text-align:left;
+}
+
+img{
+  width:80%;
+  max-width:300px;
+  border-radius:15px;
+  margin:15px 0;
+  box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="loveSong" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d4b0ba18d.mp3?filename=romantic-piano-9034.mp3" loop></audio>
+
+<!-- Entrance -->
+<section id="welcome">
+  <h1>🐱 Meow! Tulips are waiting for you 🌷🌷🌷</h1>
+  <img src="https://i.imgur.com/Jg7rR7B.png" alt="cute cat">
+  <p>Click below to enter and hear the music…</p>
+  <button id="enter" onclick="start()">Come in ❤️</button>
+</section>
+
+<!-- Heart Fill -->
+<section id="game" style="display:none;">
+  <h1>Tap to fill my heart, love 💖</h1>
+  <div class="heart-container">
+    <div class="heart-fill" id="fill"></div>
+  </div>
+  <button id="yes" onclick="yesClick()">YES ❤️</button>
+  <button id="no" onmouseover="moveNo()">NO 💔</button>
+</section>
+
+<!-- Final -->
+<section id="final" style="display:none;">
+  <div id="prank" style="display:none;"><h1>Do 70 pushups 😜</h1></div>
+</section>
+
+<!-- Long Message -->
+<section id="story" style="display:none;">
+  <div class="scroll-msg">
+    <h2>To my love, my babydoll, my sunshine…</h2>
+
+    <p>We started as strangers. Then friends. Then best friends. Then idiots in love. Every laugh, every silly argument, every late-night chat became unforgettable. You are my favorite person in the world.</p>
+
+    <p>Your smile ruins me, your tiny quirks drive me insane, your laughter is my favorite song. Your beauty is not just in your face, but in the way you make people feel happy around you. You are adorable, crazy, playful, gentle, stubborn — all in one perfect human.</p>
+
+    <p>I remember when you got mad at me for teasing you… yet your blush made it impossible to stay mad. Every little moment I spend with you makes life worth it.</p>
+
+    <p>I want us to grow together, to celebrate small victories, to support each other through failures, to have inside jokes no one else understands. I want lazy Sundays, sudden hugs, quiet nights, and loud laughter all with you.</p>
+
+    <p>This Valentine’s Day, I don’t just choose you — I choose us. I choose all your moods, all your tiny quirks, all the moments we will never forget. I choose your giggles, your sighs, your little dances in the kitchen, your sleepy mornings.</p>
+
+    <p>From strangers… to forever. From smiles… to kisses… From giggles… to whispered I love yous… I am yours, completely, and I will always be.</p>
+
+    <p>My babydoll, my love, my favorite human… you are perfect in ways words cannot describe. You are my heart, my happiness, my home. And I will spend my life showing you that you are loved beyond measure.</p>
+
+    <p>Roses, tulips, hearts, silly pranks, giggles, hugs, whispers… everything we share is magical. You are my person, my love, my everything. And forever starts now, right here, with you and me.</p>
+
+    <p>Keep scrolling, keep smiling, and know… I love you endlessly, my sunshine, my babydoll, my playful love. Every heartbeat is yours. 💖💖💖</p>
+
+    <p>Every single day with you is a story I want to write forever. From our first random laugh to our secret jokes, I cherish it all. You are my melody, my spark, my happiness. I want to hold your hand through all of life’s adventures and never let go.</p>
+
+    <p>You make me giggle when I’m serious. You make me blush when I’m confident. You make the world feel magical. My love, my partner, my favorite human — thank you for being you. I promise to always choose you. 💖</p>
+  </div>
+</section>
+
+<script>
+let progress=0;
+let noClickCount=0;
+
+function start(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("game").style.display="flex";
+  // Play music after user interaction
+  var audio = document.getElementById("loveSong");
+  audio.play().catch(()=>{ console.log("Autoplay blocked"); });
+}
+
+document.getElementById("game").addEventListener("click",function(){
+  if(progress<100){
+    progress+=5;
+    document.getElementById("fill").style.width=progress+"%";
+  }
+  if(progress>=100){
+    document.getElementById("yes").style.display="inline-block";
+    document.getElementById("no").style.display="inline-block";
+  }
+});
+
+function moveNo(){
+  let noBtn=document.getElementById("no");
+  let x=Math.random()*200-100;
+  let y=Math.random()*100-50;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+document.getElementById("no").addEventListener("click", function(){
+  noClickCount++;
+  alert(noClickCount===1 ? "You’re cute to deny it 😏" :
+        noClickCount===2 ? "Really? Still saying no? 😏" :
+        "I knew you’d resist at first 😏 Keep trying!");
+});
+
+function yesClick(){
+  document.getElementById("game").style.display="none";
+  let final = document.getElementById("final");
+  let prank = document.getElementById("prank");
+  
+  final.style.display = "flex";
+  prank.style.display = "block";
+
+  // Music continues
+  document.getElementById("loveSong").play();
+
+  setTimeout(()=>{
+    prank.style.display = "none";
+    final.innerHTML=`
+      <h1 class="fade">Welcome ❤️</h1>
+      <h2>🌹 Gifts for you 🌹</h2>
+      <p>Roses 🌹 Tulips 🌷 Hearts 💖</p>
+      <img src="https://i.imgur.com/Gz5KkT7.jpg" alt="anime couple">
+      <p>Scroll down for your love message ↓</p>
+    `;
+    document.getElementById("story").style.display="block";
+
+    // Falling petals and hearts
+    for(let i=0;i<50;i++){
+      let petal=document.createElement("div");
+      petal.classList.add("petal");
+      petal.innerText=Math.random()>0.5?"🌸":"💖";
+      petal.style.left=Math.random()*100+"vw";
+      petal.style.animationDuration=(Math.random()*3+2)+"s";
+      document.body.appendChild(petal);
+    }
+  },5000);
+}
+</script>
+</body>
+</html>
